@@ -1,0 +1,16 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+@import 'variables';
+@import 'reset';
+@import 'mixins';
+@import 'components';
+
+// Classes utilitaires globales
+.text-muted    { color: $color-gray-400; }
+.text-corail   { color: $color-corail; }
+.text-bleu     { color: $color-bleu; }
+.text-bold     { font-weight: $font-bold; }
+.text-semibold { font-weight: $font-semibold; }
+.text-center   { text-align: center; }
+
+.mt-auto { margin-top: auto; }
+.w-full  { width: 100%; }

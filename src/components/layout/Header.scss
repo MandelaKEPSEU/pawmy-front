@@ -1,0 +1,66 @@
+@import '../../styles/variables';
+@import '../../styles/mixins';
+
+.app-header {
+  @include flex-between;
+  align-items: center;
+  padding: $space-3 $space-5;
+  background: $color-white;
+  height: $topbar-height;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  border-bottom: 1px solid $color-gray-200;
+
+  &__avatar {
+    width: 38px;
+    height: 38px;
+    border-radius: $radius-full;
+    background: $color-bleu;
+    @include flex-center;
+    border: none;
+    cursor: pointer;
+    flex-shrink: 0;
+
+    span {
+      color: $color-white;
+      font-size: $text-xs;
+      font-weight: $font-bold;
+      font-family: $font-primary;
+    }
+  }
+
+  &__logo {
+    height: 60px;
+    width: auto;
+  }
+
+  &__notif {
+    width: 38px;
+    height: 38px;
+    border-radius: $radius-full;
+    background: $color-gray-100;
+    @include flex-center;
+    border: none;
+    cursor: pointer;
+    color: $color-dark;
+    position: relative;
+    flex-shrink: 0;
+  }
+
+  &__badge {
+    position: absolute;
+    top: -2px;
+    right: -2px;
+    width: 18px;
+    height: 18px;
+    background: $color-corail;
+    border-radius: $radius-full;
+    @include flex-center;
+    font-size: 9px;
+    font-weight: $font-bold;
+    color: $color-white;
+    font-family: $font-primary;
+    border: 2px solid $color-white;
+  }
+}

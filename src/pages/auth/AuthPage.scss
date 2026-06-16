@@ -1,0 +1,134 @@
+@import '../../styles/variables';
+@import '../../styles/mixins';
+
+.auth {
+  @include flex-col;
+  min-height: 100vh;
+  background: $app-bg;
+
+  &__header {
+    @include flex-between;
+    padding: $space-5;
+    align-items: center;
+  }
+
+  &__back {
+    width: 36px;
+    height: 36px;
+    border-radius: $radius-full;
+    background: $color-white;
+    @include flex-center;
+    color: $color-dark;
+    box-shadow: $shadow-sm;
+    cursor: pointer;
+    border: none;
+  }
+
+  &__logo {
+    height: 28px;
+    width: auto;
+  }
+
+  // ─── ONGLETS ───────────────────────────
+  &__tabs {
+    display: flex;
+    margin: 0 $space-5 $space-5;
+    background: $color-white;
+    border-radius: $radius-full;
+    padding: 4px;
+    box-shadow: $shadow-sm;
+  }
+
+  &__tab {
+    flex: 1;
+    padding: $space-3;
+    border-radius: $radius-full;
+    font-size: $text-sm;
+    font-weight: $font-semibold;
+    color: $color-gray-400;
+    border: none;
+    background: none;
+    cursor: pointer;
+    transition: all $transition-fast;
+
+    &--active {
+      background: $color-bleu;
+      color: $color-white;
+    }
+  }
+
+  // ─── BODY ──────────────────────────────
+  &__body {
+    flex: 1;
+    background: $color-white;
+    border-radius: $radius-2xl $radius-2xl 0 0;
+    padding: $space-6 $space-5;
+    @include flex-col;
+    gap: $space-4;
+  }
+
+  &__title {
+    font-size: $text-2xl;
+    font-weight: $font-extrabold;
+    color: $color-dark;
+    margin-bottom: $space-1;
+  }
+
+  &__subtitle {
+    font-size: $text-sm;
+    color: $color-gray-400;
+    margin-bottom: $space-2;
+  }
+
+  // ─── FORMULAIRE ────────────────────────
+  &__form {
+    @include flex-col;
+    gap: $space-4;
+    width: 100%;
+  }
+
+  &__row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: $space-3;
+  }
+
+  &__error {
+    background: #FEE8E8;
+    color: $color-danger;
+    border-radius: $radius-md;
+    padding: $space-3 $space-4;
+    font-size: $text-sm;
+    font-weight: $font-medium;
+  }
+
+  &__switch {
+    text-align: center;
+    font-size: $text-sm;
+    color: $color-gray-400;
+  }
+
+  &__switch-link {
+    color: $color-bleu;
+    font-weight: $font-semibold;
+    cursor: pointer;
+  }
+}
+
+// ─── OEIL MOT DE PASSE ─────────────────
+.field {
+  &__eye {
+    position: absolute;
+    right: $space-3;
+    top: 50%;
+    transform: translateY(-50%);
+    color: $color-gray-400;
+    background: none;
+    border: none;
+    cursor: pointer;
+    @include flex-center;
+    padding: 0;
+
+    &:hover { color: $color-dark; }
+  }
+}

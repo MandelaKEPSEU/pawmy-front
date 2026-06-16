@@ -1,0 +1,230 @@
+@import '../../styles/variables';
+@import '../../styles/mixins';
+
+.animals-page {
+  @include flex-col;
+  min-height: 100vh;
+  background: $app-bg;
+  padding-bottom: $navbar-height + $space-4;
+
+  &__body {
+    @include flex-col;
+    gap: $space-4;
+    padding: $space-5;
+  }
+
+  // ─── LOADING ───────────────────────────
+  &__loading {
+    flex: 1;
+    @include flex-center;
+    min-height: 200px;
+  }
+
+  // ─── HEADING ───────────────────────────
+  &__heading {
+    @include flex-col;
+    gap: $space-1;
+  }
+
+  &__title {
+    font-size: $text-2xl;
+    font-weight: $font-extrabold;
+    color: $color-dark;
+  }
+
+  &__sub {
+    font-size: $text-sm;
+    color: $color-gray-500;
+  }
+
+  // ─── TOOLBAR ───────────────────────────
+  &__toolbar {
+    display: flex;
+    gap: $space-3;
+    align-items: center;
+  }
+
+  &__search {
+    flex: 1;
+    position: relative;
+    @include flex-center;
+  }
+
+  &__search-icon {
+    position: absolute;
+    left: $space-3;
+    color: $color-gray-400;
+    pointer-events: none;
+  }
+
+  &__search-input {
+    width: 100%;
+    background: $color-white;
+    border: 1.5px solid $color-gray-200;
+    border-radius: $radius-full;
+    padding: $space-3 $space-3 $space-3 $space-8;
+    font-size: $text-sm;
+    font-family: $font-primary;
+    color: $color-dark;
+    outline: none;
+    transition: border-color $transition-fast;
+
+    &::placeholder { color: $color-gray-400; }
+    &:focus { border-color: $color-bleu; }
+  }
+
+  &__add-btn {
+    display: flex;
+    align-items: center;
+    gap: $space-1;
+    background: $color-dark;
+    color: $color-white;
+    border: none;
+    border-radius: $radius-full;
+    padding: $space-3 $space-4;
+    font-size: $text-sm;
+    font-weight: $font-semibold;
+    font-family: $font-primary;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: opacity $transition-fast;
+
+    &:active { opacity: 0.85; }
+  }
+
+  // ─── ÉTAT VIDE ─────────────────────────
+  &__empty {
+    @include flex-col;
+    align-items: center;
+    text-align: center;
+    gap: $space-3;
+    padding: $space-10 $space-5;
+  }
+
+  &__empty-icon {
+    width: 72px;
+    height: 72px;
+    border-radius: $radius-full;
+    background: #E8EEF9;
+    @include flex-center;
+  }
+
+  &__empty-title {
+    font-size: $text-lg;
+    font-weight: $font-bold;
+    color: $color-dark;
+  }
+
+  &__empty-sub {
+    font-size: $text-sm;
+    color: $color-gray-400;
+    line-height: 1.5;
+  }
+
+  // ─── LISTE ─────────────────────────────
+  &__list {
+    @include flex-col;
+    gap: $space-3;
+  }
+}
+
+// ════════════════════════════════════════
+// CARD ANIMAL
+// ════════════════════════════════════════
+
+.animal-card {
+  background: $color-white;
+  border-radius: $radius-xl;
+  padding: $space-4;
+  display: flex;
+  align-items: center;
+  gap: $space-3;
+  box-shadow: $shadow-card;
+  cursor: pointer;
+  transition: transform $transition-fast;
+
+  &:active { transform: scale(0.98); }
+
+  // ─── AVATAR ──────────────────────────
+  &__avatar {
+    width: 56px;
+    height: 56px;
+    border-radius: $radius-lg;
+    background: #E8EEF9;
+    @include flex-center;
+    flex-shrink: 0;
+    overflow: hidden;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+
+  // ─── BODY ────────────────────────────
+  &__body {
+    flex: 1;
+    min-width: 0;
+    @include flex-col;
+    gap: $space-1;
+  }
+
+  &__top {
+    @include flex-between;
+    align-items: center;
+  }
+
+  &__name {
+    font-size: $text-md;
+    font-weight: $font-bold;
+    color: $color-dark;
+  }
+
+  &__dot {
+    width: 8px;
+    height: 8px;
+    border-radius: $radius-full;
+    background: $color-corail;
+    flex-shrink: 0;
+  }
+
+  &__species {
+    font-size: $text-sm;
+    color: $color-gray-400;
+  }
+
+  // ─── BADGES ──────────────────────────
+  &__badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $space-1;
+    margin-top: $space-1;
+  }
+
+  &__badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    border-radius: $radius-full;
+    font-size: $text-xs;
+    font-weight: $font-semibold;
+    padding: 3px $space-2;
+
+    &--gray {
+      background: $color-gray-100;
+      color: $color-gray-500;
+    }
+
+    &--alert {
+      background: $color-peche;
+      color: $color-corail;
+      font-weight: $font-bold;
+    }
+  }
+
+  // ─── CHEVRON ─────────────────────────
+  &__chevron {
+    flex-shrink: 0;
+  }
+}

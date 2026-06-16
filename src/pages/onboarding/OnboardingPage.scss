@@ -1,0 +1,288 @@
+@import '../../styles/variables';
+@import '../../styles/mixins';
+
+.onboarding {
+  width: 100%;
+  min-height: 100vh;
+  @include flex-col;
+  background-color: $app-bg;
+  overflow: hidden;
+
+  // ─── SLIDE 1 HERO ──────────────────────
+  &__slide--hero {
+    @include flex-col;
+    min-height: 100vh;
+  }
+
+  &__topbar {
+    padding: $space-5 $space-5 $space-3;
+  }
+
+  &__logo {
+    height: 32px;
+    width: auto;
+  }
+
+  &__hero-image {
+    position: relative;
+    width: 100%;
+    height: 280px;
+    overflow: hidden;
+  }
+
+  &__hero-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  &__hero-badge {
+    position: absolute;
+    @include flex-center;
+    gap: $space-2;
+
+    &--top {
+      top: $space-4;
+      left: $space-4;
+    }
+
+    &--bottom {
+      bottom: $space-4;
+      right: $space-4;
+    }
+  }
+
+  &__content {
+    padding: $space-5;
+    flex: 1;
+  }
+
+  &__title {
+    font-weight: $font-extrabold;
+    font-size: $text-2xl;
+    color: $color-dark;
+    line-height: 1.2;
+    margin-bottom: $space-3;
+  }
+
+  &__subtitle {
+    font-size: $text-sm;
+    color: $color-gray-500;
+    line-height: 1.6;
+    margin-bottom: $space-5;
+  }
+
+  &__badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $space-2;
+    margin-bottom: $space-4;
+  }
+
+  &__feature-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: $space-2;
+    background: $color-white;
+    border-radius: $radius-full;
+    padding: $space-2 $space-3;
+    font-size: $text-sm;
+    font-weight: $font-medium;
+    color: $color-dark;
+    box-shadow: $shadow-sm;
+  }
+
+  &__actions {
+    padding: $space-5;
+    @include flex-col;
+    gap: $space-3;
+  }
+
+  // ─── CAROUSEL slides 2 & 3 ─────────────
+  &__slide--card {
+    @include flex-col;
+    min-height: 100vh;
+    background: linear-gradient(160deg, #EDE8F5 0%, $app-bg 60%);
+  }
+
+  &__card-visual {
+    flex: 1;
+    @include flex-center;
+    padding: $space-8 $space-5;
+    overflow: hidden;
+  }
+
+  // Animation carousel
+  &__carousel-content {
+    width: 100%;
+    @include flex-center;
+    transition: transform 0.35s ease, opacity 0.35s ease;
+    opacity: 1;
+    transform: translateX(0);
+
+    &--exit-next {
+      opacity: 0;
+      transform: translateX(-40px);
+    }
+  }
+
+  // Carte animal slide 2
+  &__animal-card {
+    background: $color-white;
+    border-radius: $radius-2xl;
+    box-shadow: $shadow-lg;
+    overflow: hidden;
+    width: 220px;
+  }
+
+  &__animal-img-wrap {
+    position: relative;
+    height: 200px;
+  }
+
+  &__animal-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  &__weight-badge {
+    position: absolute;
+    top: $space-3;
+    right: $space-3;
+    background: $color-corail;
+    color: $color-white;
+    font-size: $text-xs;
+    font-weight: $font-bold;
+    padding: $space-1 $space-2;
+    border-radius: $radius-full;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  &__vaccine-badge {
+    position: absolute;
+    bottom: $space-3;
+    left: $space-3;
+    background: $color-peche;
+    color: $color-dark;
+    font-size: $text-xs;
+    font-weight: $font-medium;
+    padding: $space-2 $space-3;
+    border-radius: $radius-md;
+    line-height: 1.4;
+    display: flex;
+    align-items: flex-start;
+    gap: $space-1;
+  }
+
+  &__animal-info {
+    padding: $space-3;
+  }
+
+  &__animal-name {
+    font-weight: $font-bold;
+    font-size: $text-md;
+    color: $color-dark;
+  }
+
+  &__animal-breed {
+    font-size: $text-xs;
+    color: $color-gray-400;
+  }
+
+  // Visuel partage slide 3
+  &__share-visual {
+    @include flex-col;
+    gap: $space-4;
+    width: 100%;
+    max-width: 300px;
+  }
+
+  &__share-card {
+    background: $color-white;
+    border-radius: $radius-lg;
+    padding: $space-4;
+    box-shadow: $shadow-md;
+    @include flex-between;
+  }
+
+  &__share-label {
+    font-size: $text-sm;
+    color: $color-gray-500;
+  }
+
+  &__share-avatars {
+    display: flex;
+    gap: $space-1;
+  }
+
+  &__reminder-card {
+    background: $color-white;
+    border-radius: $radius-lg;
+    padding: $space-4;
+    box-shadow: $shadow-md;
+    display: flex;
+    gap: $space-3;
+    align-items: flex-start;
+  }
+
+  &__reminder-icon {
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  &__reminder-title {
+    font-weight: $font-bold;
+    font-size: $text-sm;
+    color: $color-dark;
+  }
+
+  &__reminder-sub {
+    font-size: $text-xs;
+    color: $color-gray-400;
+    margin-bottom: $space-2;
+  }
+
+  &__reminder-meta {
+    display: flex;
+    gap: $space-3;
+  }
+
+  .meta-item {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: $text-xs;
+    color: $color-gray-400;
+
+    &--blue { color: $color-bleu; }
+  }
+
+  &__serenity {
+    background: $color-white;
+    border-radius: $radius-full;
+    padding: $space-2 $space-4;
+    box-shadow: $shadow-sm;
+    font-size: $text-sm;
+    font-weight: $font-medium;
+    width: fit-content;
+    display: flex;
+    align-items: center;
+    gap: $space-2;
+  }
+
+  // ─── BAS DE PAGE ───────────────────────
+  &__bottom {
+    background: $color-white;
+    border-radius: $radius-2xl $radius-2xl 0 0;
+    padding: $space-6 $space-5 $space-8;
+    @include flex-col;
+    gap: $space-6;
+  }
+
+  &__nav {
+    @include flex-between;
+  }
+}

@@ -1,0 +1,201 @@
+@import '../../styles/variables';
+@import '../../styles/mixins';
+
+.notifs-page {
+  @include flex-col;
+  min-height: 100vh;
+  background: $app-bg;
+  padding-bottom: $navbar-height + $space-4;
+
+  &__body {
+    @include flex-col;
+    gap: $space-5;
+    padding: $space-5;
+  }
+
+  // ─── HEADING ───────────────────────────
+  &__heading {
+    @include flex-between;
+    align-items: center;
+  }
+
+  &__heading-left {
+    display: flex;
+    align-items: center;
+    gap: $space-2;
+  }
+
+  &__title {
+    font-size: $text-2xl;
+    font-weight: $font-extrabold;
+    color: $color-dark;
+  }
+
+  &__count {
+    background: $color-corail;
+    color: $color-white;
+    font-size: $text-xs;
+    font-weight: $font-bold;
+    font-family: $font-primary;
+    padding: 2px $space-2;
+    border-radius: $radius-full;
+    min-width: 20px;
+    text-align: center;
+  }
+
+  &__mark-all {
+    display: flex;
+    align-items: center;
+    gap: $space-1;
+    font-size: $text-sm;
+    font-weight: $font-semibold;
+    font-family: $font-primary;
+    color: $color-bleu;
+    background: none;
+    border: none;
+    cursor: pointer;
+  }
+
+  // ─── SECTIONS ──────────────────────────
+  &__section {
+    @include flex-col;
+    gap: $space-2;
+  }
+
+  &__section-label {
+    font-size: $text-xs;
+    font-weight: $font-bold;
+    color: $color-gray-400;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  &__list {
+    @include flex-col;
+    gap: $space-2;
+  }
+
+  // ─── LOADING ───────────────────────────
+  &__loading {
+    @include flex-center;
+    padding: $space-10;
+  }
+
+  // ─── ÉTAT VIDE ─────────────────────────
+  &__empty {
+    @include flex-col;
+    align-items: center;
+    text-align: center;
+    gap: $space-3;
+    padding: $space-10 $space-5;
+  }
+
+  &__empty-icon {
+    width: 68px;
+    height: 68px;
+    border-radius: $radius-full;
+    background: #E8EEF9;
+    @include flex-center;
+  }
+
+  &__empty-title {
+    font-size: $text-lg;
+    font-weight: $font-bold;
+    color: $color-dark;
+  }
+
+  &__empty-sub {
+    font-size: $text-sm;
+    color: $color-gray-400;
+  }
+}
+
+// ════════════════════════════════════════
+// NOTIF CARD
+// ════════════════════════════════════════
+
+.notif-card {
+  background: $color-white;
+  border-radius: $radius-xl;
+  padding: $space-4;
+  display: flex;
+  align-items: flex-start;
+  gap: $space-3;
+  box-shadow: $shadow-card;
+  cursor: pointer;
+  transition: opacity $transition-fast;
+  position: relative;
+
+  &--unread {
+    background: #FAFBFF;
+    border: 1px solid #E8EEF9;
+  }
+
+  &:active { opacity: 0.8; }
+
+  &__icon {
+    width: 40px;
+    height: 40px;
+    border-radius: $radius-md;
+    @include flex-center;
+    flex-shrink: 0;
+  }
+
+  &__body {
+    flex: 1;
+    min-width: 0;
+    @include flex-col;
+    gap: 3px;
+  }
+
+  &__title {
+    font-size: $text-sm;
+    font-weight: $font-bold;
+    color: $color-dark;
+  }
+
+  &__text {
+    font-size: $text-xs;
+    color: $color-gray-500;
+    line-height: 1.4;
+  }
+
+  &__time {
+    font-size: $text-xs;
+    color: $color-gray-400;
+    margin-top: 2px;
+  }
+
+  &__dot {
+    width: 8px;
+    height: 8px;
+    border-radius: $radius-full;
+    background: $color-bleu;
+    flex-shrink: 0;
+    margin-top: 4px;
+  }
+}
+
+// ─── BOUTON RETOUR ─────────────────────
+.notifs-page__back {
+    position: fixed;
+    bottom: $navbar-height + $space-3;
+    right: calc(50% - 215px + #{$space-4});
+    display: flex;
+    align-items: center;
+    gap: $space-1;
+    padding: $space-2 $space-3;
+    background: $color-peche;
+    color: $color-corail;
+    border: none;
+    border-radius: $radius-full;
+    font-size: $text-xs;
+    font-weight: $font-bold;
+    font-family: $font-primary;
+    cursor: pointer;
+    box-shadow: $shadow-md;
+    z-index: 50;
+    transition: opacity $transition-fast;
+  
+    &:active { opacity: 0.8; }
+  }

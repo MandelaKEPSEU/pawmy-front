@@ -1,0 +1,42 @@
+@import '../styles/variables';
+@import '../styles/mixins';
+
+.not-found {
+  @include flex-col;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: $space-8 $space-5;
+  text-align: center;
+  gap: $space-4;
+  background: $color-peche;
+
+  &__icon {
+    width: 88px;
+    height: 88px;
+    border-radius: $radius-full;
+    background: $color-white;
+    @include flex-center;
+  }
+
+  &__code {
+    font-size: 72px;
+    font-weight: $font-extrabold;
+    color: $color-corail;
+    line-height: 1;
+  }
+
+  &__title {
+    font-size: $text-xl;
+    font-weight: $font-bold;
+    color: $color-corail;
+  }
+
+  &__sub {
+    font-size: $text-sm;
+    color: $color-corail;
+    opacity: 0.75;
+    line-height: 1.6;
+    max-width: 260px;
+  }
+}

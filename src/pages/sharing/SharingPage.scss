@@ -1,0 +1,322 @@
+@import '../../styles/variables';
+@import '../../styles/mixins';
+
+.sharing-page {
+  @include flex-col;
+  min-height: 100vh;
+  background: $app-bg;
+  padding-bottom: $navbar-height + $space-4;
+
+  &__body {
+    @include flex-col;
+    gap: $space-4;
+    padding: $space-5;
+  }
+
+  &__heading {
+    @include flex-col;
+    gap: $space-1;
+  }
+
+  &__heading-top {
+    display: flex;
+    align-items: center;
+    gap: $space-3;
+  }
+
+  &__back {
+    width: 36px;
+    height: 36px;
+    border-radius: $radius-full;
+    background: $color-white;
+    @include flex-center;
+    border: none;
+    cursor: pointer;
+    color: $color-dark;
+    box-shadow: $shadow-sm;
+    flex-shrink: 0;
+  }
+
+  &__title {
+    font-size: $text-2xl;
+    font-weight: $font-extrabold;
+    color: $color-dark;
+  }
+
+  &__sub {
+    font-size: $text-sm;
+    color: $color-gray-500;
+  }
+
+  &__select-wrap {
+    position: relative;
+  }
+
+  &__select {
+    width: 100%;
+    appearance: none;
+    background: $color-white;
+    border: 1.5px solid $color-gray-200;
+    border-radius: $radius-md;
+    padding: $space-3 $space-8 $space-3 $space-4;
+    font-size: $text-sm;
+    font-family: $font-primary;
+    color: $color-dark;
+    cursor: pointer;
+    outline: none;
+  }
+
+  &__select-icon {
+    position: absolute;
+    right: $space-3;
+    top: 50%;
+    transform: translateY(-50%);
+    color: $color-gray-400;
+    pointer-events: none;
+  }
+
+  &__success {
+    display: flex;
+    align-items: center;
+    gap: $space-2;
+    background: #E8F5EE;
+    color: #1A7A42;
+    border-radius: $radius-md;
+    padding: $space-3 $space-4;
+    font-size: $text-sm;
+    font-weight: $font-semibold;
+  }
+
+  &__add-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: $space-2;
+    width: 100%;
+    padding: $space-4;
+    background: $color-bleu;
+    color: $color-white;
+    border: none;
+    border-radius: $radius-xl;
+    font-size: $text-base;
+    font-weight: $font-semibold;
+    font-family: $font-primary;
+    cursor: pointer;
+    transition: opacity $transition-fast;
+
+    &:disabled { opacity: 0.5; cursor: not-allowed; }
+    &:active { opacity: 0.85; }
+  }
+
+  &__form {
+    background: $color-white;
+    border-radius: $radius-xl;
+    padding: $space-5;
+    @include flex-col;
+    gap: $space-4;
+    box-shadow: $shadow-md;
+  }
+
+  &__form-title {
+    font-size: $text-lg;
+    font-weight: $font-bold;
+    color: $color-dark;
+  }
+
+  &__perms {
+    @include flex-col;
+    gap: $space-2;
+  }
+
+  &__perm {
+    display: flex;
+    align-items: center;
+    gap: $space-3;
+    padding: $space-3 $space-4;
+    background: $color-gray-100;
+    border: 1.5px solid $color-gray-200;
+    border-radius: $radius-md;
+    font-size: $text-sm;
+    font-family: $font-primary;
+    color: $color-gray-500;
+    cursor: pointer;
+    transition: all $transition-fast;
+    text-align: left;
+
+    &--active {
+      background: #E8EEF9;
+      border-color: $color-bleu;
+      color: $color-bleu;
+      font-weight: $font-semibold;
+    }
+
+    &--locked {
+      cursor: default;
+      opacity: 0.7;
+    }
+  }
+
+  &__perm-check {
+    width: 20px;
+    height: 20px;
+    border-radius: $radius-sm;
+    border: 1.5px solid $color-gray-300;
+    @include flex-center;
+    flex-shrink: 0;
+    background: $color-white;
+
+    .sharing-page__perm--active & {
+      background: $color-bleu;
+      border-color: $color-bleu;
+      color: $color-white;
+    }
+  }
+
+  &__duree {
+    display: flex;
+    gap: $space-2;
+  }
+
+  &__duree-btn {
+    flex: 1;
+    padding: $space-3;
+    border-radius: $radius-md;
+    border: 1.5px solid $color-gray-200;
+    background: $color-white;
+    font-size: $text-sm;
+    font-weight: $font-medium;
+    font-family: $font-primary;
+    color: $color-gray-500;
+    cursor: pointer;
+    transition: all $transition-fast;
+
+    &--active {
+      background: $color-dark;
+      border-color: $color-dark;
+      color: $color-white;
+    }
+  }
+
+  &__form-actions {
+    @include flex-col;
+    gap: $space-3;
+  }
+
+  &__error {
+    font-size: $text-sm;
+    color: $color-danger;
+    background: #FEE8E8;
+    padding: $space-3 $space-4;
+    border-radius: $radius-md;
+  }
+
+  &__section {
+    @include flex-col;
+    gap: $space-3;
+  }
+
+  &__section-title {
+    font-size: $text-sm;
+    font-weight: $font-bold;
+    color: $color-gray-500;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    display: flex;
+    align-items: center;
+    gap: $space-2;
+  }
+
+  &__loading {
+    @include flex-center;
+    padding: $space-8;
+  }
+
+  &__empty {
+    background: $color-white;
+    border-radius: $radius-lg;
+    padding: $space-5;
+    text-align: center;
+
+    p {
+      font-size: $text-sm;
+      color: $color-gray-400;
+    }
+  }
+
+  &__list {
+    @include flex-col;
+    gap: $space-3;
+  }
+}
+
+.share-card {
+  background: $color-white;
+  border-radius: $radius-xl;
+  padding: $space-4;
+  display: flex;
+  align-items: center;
+  gap: $space-3;
+  box-shadow: $shadow-card;
+
+  &__avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: $radius-full;
+    background: $color-bleu;
+    @include flex-center;
+    color: $color-white;
+    font-weight: $font-bold;
+    font-size: $text-md;
+    flex-shrink: 0;
+  }
+
+  &__body {
+    flex: 1;
+    min-width: 0;
+    @include flex-col;
+    gap: $space-1;
+  }
+
+  &__name {
+    font-size: $text-base;
+    font-weight: $font-bold;
+    color: $color-dark;
+  }
+
+  &__perms {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $space-1;
+    margin-top: 2px;
+  }
+
+  &__perm {
+    font-size: $text-xs;
+    font-weight: $font-semibold;
+    background: #E8EEF9;
+    color: $color-bleu;
+    padding: 2px $space-2;
+    border-radius: $radius-full;
+  }
+
+  &__duree {
+    font-size: $text-xs;
+    color: $color-gray-400;
+    margin-top: 2px;
+  }
+
+  &__revoke {
+    width: 32px;
+    height: 32px;
+    border-radius: $radius-full;
+    background: #FEE8E8;
+    color: $color-danger;
+    @include flex-center;
+    border: none;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: opacity $transition-fast;
+
+    &:active { opacity: 0.7; }
+  }
+}

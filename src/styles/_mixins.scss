@@ -1,0 +1,52 @@
+@mixin flex-center {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  @mixin flex-between {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  
+  @mixin flex-col {
+    display: flex;
+    flex-direction: column;
+  }
+  
+  @mixin text-ellipsis {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+  
+  @mixin btn-base {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: $space-2;
+    border-radius: $radius-full;
+    font-family: $font-primary;
+    font-weight: $font-semibold;
+    font-size: $text-base;
+    padding: $space-4 $space-6;
+    transition: all $transition-fast;
+    cursor: pointer;
+    border: none;
+    width: 100%;
+  }
+  
+  @mixin card {
+    background: $color-white;
+    border-radius: $radius-lg;
+    box-shadow: $shadow-card;
+    padding: $space-4;
+  }
+  
+  @mixin scroll-hidden {
+    overflow-y: auto;
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+    &::-webkit-scrollbar { display: none; }
+  }

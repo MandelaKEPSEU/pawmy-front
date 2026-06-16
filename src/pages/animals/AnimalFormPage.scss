@@ -1,0 +1,242 @@
+@import '../../styles/variables';
+@import '../../styles/mixins';
+
+.animal-form {
+  @include flex-col;
+  min-height: 100vh;
+  background: $app-bg;
+
+  // ─── HEADER ────────────────────────────
+  &__header {
+    @include flex-between;
+    align-items: center;
+    padding: $space-4 $space-5;
+    background: $color-white;
+    border-bottom: 1px solid $color-gray-200;
+  }
+
+  &__back {
+    width: 36px;
+    height: 36px;
+    border-radius: $radius-full;
+    background: $color-gray-100;
+    @include flex-center;
+    border: none;
+    cursor: pointer;
+    color: $color-dark;
+  }
+
+  &__step {
+    font-size: $text-sm;
+    font-weight: $font-semibold;
+    color: $color-gray-500;
+    background: $color-gray-100;
+    padding: $space-2 $space-4;
+    border-radius: $radius-full;
+  }
+
+  // ─── BODY ──────────────────────────────
+  &__body {
+    @include flex-col;
+    gap: $space-5;
+    padding: $space-6 $space-5 $space-10;
+    flex: 1;
+  }
+
+  &__intro {
+    @include flex-col;
+    gap: $space-1;
+  }
+
+  &__title {
+    font-size: $text-2xl;
+    font-weight: $font-extrabold;
+    color: $color-dark;
+    line-height: 1.2;
+  }
+
+  &__sub {
+    font-size: $text-sm;
+    color: $color-gray-500;
+    line-height: 1.5;
+  }
+
+  &__optional {
+    color: $color-gray-400;
+    font-weight: $font-regular;
+  }
+
+  // ─── PHOTO ─────────────────────────────
+  &__photo-wrap {
+    @include flex-col;
+    align-items: center;
+    gap: $space-2;
+  }
+
+  &__photo {
+    width: 88px;
+    height: 88px;
+    border-radius: $radius-full;
+    background: $color-gray-200;
+    @include flex-center;
+    position: relative;
+    cursor: pointer;
+  }
+
+  &__photo-plus {
+    position: absolute;
+    bottom: 2px;
+    right: 2px;
+    width: 22px;
+    height: 22px;
+    background: $color-dark;
+    border-radius: $radius-full;
+    @include flex-center;
+    border: 2px solid $app-bg;
+  }
+
+  &__photo-label {
+    font-size: $text-sm;
+    color: $color-gray-500;
+    font-weight: $font-medium;
+  }
+
+  // ─── ESPÈCE ────────────────────────────
+  &__species {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $space-2;
+  }
+
+  &__species-btn {
+    padding: $space-2 $space-4;
+    border-radius: $radius-full;
+    border: 1.5px solid $color-gray-200;
+    background: $color-white;
+    font-size: $text-sm;
+    font-weight: $font-medium;
+    font-family: $font-primary;
+    color: $color-gray-500;
+    cursor: pointer;
+    transition: all $transition-fast;
+
+    &--active {
+      background: $color-dark;
+      border-color: $color-dark;
+      color: $color-white;
+    }
+  }
+
+  // ─── RÉSUMÉ ÉTAPE 2 ────────────────────
+  &__summary {
+    background: $color-white;
+    border-radius: $radius-xl;
+    padding: $space-4;
+    display: flex;
+    align-items: center;
+    gap: $space-3;
+    box-shadow: $shadow-card;
+  }
+
+  &__summary-avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: $radius-full;
+    background: $color-gray-200;
+    flex-shrink: 0;
+  }
+
+  &__summary-info {
+    flex: 1;
+    @include flex-col;
+    gap: 2px;
+  }
+
+  &__summary-name {
+    font-size: $text-base;
+    font-weight: $font-bold;
+    color: $color-dark;
+  }
+
+  &__summary-species {
+    font-size: $text-xs;
+    color: $color-gray-400;
+  }
+
+  &__summary-edit {
+    width: 32px;
+    height: 32px;
+    border-radius: $radius-full;
+    background: $color-gray-100;
+    @include flex-center;
+    border: none;
+    cursor: pointer;
+    color: $color-gray-500;
+  }
+
+  // ─── SEXE ──────────────────────────────
+  &__sexe {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $space-2;
+  }
+
+  &__sexe-btn {
+    padding: $space-2 $space-4;
+    border-radius: $radius-full;
+    border: 1.5px solid $color-gray-200;
+    background: $color-white;
+    font-size: $text-sm;
+    font-weight: $font-medium;
+    font-family: $font-primary;
+    color: $color-gray-500;
+    cursor: pointer;
+    transition: all $transition-fast;
+
+    &--active {
+      background: $color-dark;
+      border-color: $color-dark;
+      color: $color-white;
+    }
+  }
+
+  // ─── POIDS ─────────────────────────────
+  &__poids-wrap {
+    position: relative;
+  }
+
+  &__poids-unit {
+    position: absolute;
+    right: $space-4;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: $text-sm;
+    color: $color-gray-400;
+    font-weight: $font-medium;
+  }
+
+  // ─── NOTICE ────────────────────────────
+  &__notice {
+    font-size: $text-xs;
+    color: $color-gray-400;
+    text-align: center;
+    line-height: 1.5;
+  }
+
+  // ─── ERREUR ────────────────────────────
+  &__error {
+    font-size: $text-sm;
+    color: $color-danger;
+    background: #FEE8E8;
+    padding: $space-3 $space-4;
+    border-radius: $radius-md;
+    font-weight: $font-medium;
+  }
+
+  // ─── ACTIONS ───────────────────────────
+  &__actions {
+    @include flex-col;
+    gap: $space-3;
+    margin-top: auto;
+  }
+}

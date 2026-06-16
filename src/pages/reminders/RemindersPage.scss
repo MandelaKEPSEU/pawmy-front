@@ -1,0 +1,330 @@
+@import '../../styles/variables';
+@import '../../styles/mixins';
+
+.reminders-page {
+  @include flex-col;
+  min-height: 100vh;
+  background: $app-bg;
+  padding-bottom: $navbar-height + $space-4;
+
+  &__body {
+    @include flex-col;
+    gap: $space-4;
+    padding: $space-5;
+  }
+
+  // ─── HEADING ───────────────────────────
+  &__heading {
+    @include flex-col;
+    gap: $space-1;
+  }
+
+  &__title {
+    font-size: $text-2xl;
+    font-weight: $font-extrabold;
+    color: $color-dark;
+  }
+
+  &__sub {
+    font-size: $text-sm;
+    color: $color-gray-500;
+  }
+
+  // ─── FILTRES ───────────────────────────
+  &__filters {
+    @include flex-col;
+    gap: $space-2;
+  }
+
+  &__filter-group {
+    display: flex;
+    gap: $space-2;
+    background: $color-white;
+    border-radius: $radius-full;
+    padding: 4px;
+    box-shadow: $shadow-sm;
+  }
+
+  &__filter-btn {
+    flex: 1;
+    padding: $space-2 $space-3;
+    border-radius: $radius-full;
+    border: none;
+    background: none;
+    font-size: $text-sm;
+    font-weight: $font-semibold;
+    font-family: $font-primary;
+    color: $color-gray-400;
+    cursor: pointer;
+    transition: all $transition-fast;
+
+    &--active {
+      background: $color-bleu;
+      color: $color-white;
+    }
+  }
+
+  // ─── SELECT ────────────────────────────
+  &__select-wrap {
+    position: relative;
+    @include flex-center;
+  }
+
+  &__select {
+    width: auto;
+    appearance: none;
+    background: $color-white;
+    border: 1.5px solid $color-gray-200;
+    border-radius: $radius-full;
+    padding: $space-2 $space-8 $space-2 $space-4;
+    font-size: $text-sm;
+    font-family: $font-primary;
+    color: $color-dark;
+    cursor: pointer;
+    outline: none;
+
+    &--full {
+      width: 100%;
+      border-radius: $radius-md;
+      padding: $space-3 $space-8 $space-3 $space-4;
+    }
+  }
+
+  &__select-icon {
+    position: absolute;
+    right: $space-3;
+    color: $color-gray-400;
+    pointer-events: none;
+  }
+
+  // ─── BOUTON AJOUTER ────────────────────
+  &__add-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: $space-2;
+    width: 100%;
+    padding: $space-4;
+    background: $color-bleu;
+    color: $color-white;
+    border: none;
+    border-radius: $radius-xl;
+    font-size: $text-base;
+    font-weight: $font-semibold;
+    font-family: $font-primary;
+    cursor: pointer;
+    transition: opacity $transition-fast;
+
+    &:active { opacity: 0.85; }
+  }
+
+  // ─── FORMULAIRE ────────────────────────
+  &__form {
+    background: $color-white;
+    border-radius: $radius-xl;
+    padding: $space-5;
+    @include flex-col;
+    gap: $space-4;
+    box-shadow: $shadow-md;
+  }
+
+  &__form-title {
+    font-size: $text-lg;
+    font-weight: $font-bold;
+    color: $color-dark;
+  }
+
+  &__pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $space-2;
+  }
+
+  &__pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: $space-2 $space-3;
+    border-radius: $radius-full;
+    border: 1.5px solid $color-gray-200;
+    background: $color-white;
+    font-size: $text-xs;
+    font-weight: $font-semibold;
+    font-family: $font-primary;
+    color: $color-gray-500;
+    cursor: pointer;
+    transition: all $transition-fast;
+
+    &--active {
+      background: $color-dark;
+      border-color: $color-dark;
+      color: $color-white;
+    }
+  }
+
+  &__form-actions {
+    @include flex-col;
+    gap: $space-3;
+  }
+
+  &__error {
+    font-size: $text-sm;
+    color: $color-danger;
+    background: #FEE8E8;
+    padding: $space-3 $space-4;
+    border-radius: $radius-md;
+    font-weight: $font-medium;
+  }
+
+  // ─── LOADING ───────────────────────────
+  &__loading {
+    @include flex-center;
+    padding: $space-10;
+  }
+
+  // ─── ÉTAT VIDE ─────────────────────────
+  &__empty {
+    @include flex-col;
+    align-items: center;
+    text-align: center;
+    gap: $space-3;
+    padding: $space-10 $space-5;
+  }
+
+  &__empty-icon {
+    width: 68px;
+    height: 68px;
+    border-radius: $radius-full;
+    background: #E8EEF9;
+    @include flex-center;
+  }
+
+  &__empty-title {
+    font-size: $text-lg;
+    font-weight: $font-bold;
+    color: $color-dark;
+  }
+
+  &__empty-sub {
+    font-size: $text-sm;
+    color: $color-gray-400;
+  }
+
+  // ─── LISTE ─────────────────────────────
+  &__list {
+    @include flex-col;
+    gap: $space-3;
+  }
+}
+
+// ════════════════════════════════════════
+// REMINDER CARD
+// ════════════════════════════════════════
+
+.reminder-card {
+  background: $color-white;
+  border-radius: $radius-xl;
+  padding: $space-4;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: $space-3;
+  box-shadow: $shadow-card;
+  transition: opacity $transition-fast;
+
+  &--done {
+    opacity: 0.6;
+  }
+
+  &--cancelled {
+    opacity: 0.4;
+  }
+
+  &__left {
+    display: flex;
+    gap: $space-3;
+    flex: 1;
+    min-width: 0;
+  }
+
+  &__icon {
+    width: 40px;
+    height: 40px;
+    border-radius: $radius-md;
+    background: #E8EEF9;
+    @include flex-center;
+    flex-shrink: 0;
+  }
+
+  &__body {
+    @include flex-col;
+    gap: 3px;
+    flex: 1;
+    min-width: 0;
+  }
+
+  &__title {
+    font-size: $text-base;
+    font-weight: $font-bold;
+    color: $color-dark;
+    @include text-ellipsis;
+  }
+
+  &__animal {
+    font-size: $text-xs;
+    color: $color-bleu;
+    font-weight: $font-semibold;
+  }
+
+  &__date {
+    font-size: $text-xs;
+    color: $color-gray-400;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin-top: 2px;
+  }
+
+  &__recurrence {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    font-size: $text-xs;
+    color: $color-corail;
+    font-weight: $font-semibold;
+    background: $color-peche;
+    padding: 2px $space-2;
+    border-radius: $radius-full;
+    margin-top: 3px;
+    width: fit-content;
+  }
+
+  &__actions {
+    display: flex;
+    flex-direction: column;
+    gap: $space-2;
+    flex-shrink: 0;
+  }
+
+  &__action-btn {
+    width: 32px;
+    height: 32px;
+    border-radius: $radius-full;
+    @include flex-center;
+    border: none;
+    cursor: pointer;
+    transition: opacity $transition-fast;
+
+    &:active { opacity: 0.7; }
+
+    &--done {
+      background: #E8F5EE;
+      color: #1A7A42;
+    }
+
+    &--delete {
+      background: #FEE8E8;
+      color: $color-danger;
+    }
+  }
+}

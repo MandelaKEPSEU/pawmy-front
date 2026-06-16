@@ -1,0 +1,447 @@
+@import 'variables';
+@import 'mixins';
+
+// ─────────────────────────────────────────
+// BOUTONS
+// ─────────────────────────────────────────
+
+.btn {
+  @include btn-base;
+
+  &--primary {
+    background: $color-bleu;
+    color: $color-white;
+    &:active { opacity: 0.9; }
+  }
+
+  &--secondary {
+    background: transparent;
+    color: $color-bleu;
+    border: 1.5px solid $color-bleu;
+  }
+
+  &--corail {
+    background: $color-corail;
+    color: $color-white;
+  }
+
+  &--ghost {
+    background: $color-gray-100;
+    color: $color-dark;
+  }
+
+  &--inline {
+    width: auto;
+    padding: $space-3 $space-6;
+  }
+
+  &--small {
+    font-size: $text-sm;
+    padding: $space-2 $space-4;
+  }
+}
+
+// ─────────────────────────────────────────
+// BADGES
+// ─────────────────────────────────────────
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: $space-1;
+  border-radius: $radius-full;
+  font-size: $text-xs;
+  font-weight: $font-semibold;
+  padding: $space-1 $space-3;
+
+  &--peche {
+    background: $color-peche;
+    color: $color-corail;
+  }
+
+  &--bleu {
+    background: #E8EEF9;
+    color: $color-bleu;
+  }
+
+  &--success {
+    background: #E8F5EE;
+    color: #1A7A42;
+  }
+
+  &--warning {
+    background: $color-badge-vaccin;
+    color: $color-badge-vaccin-text;
+  }
+
+  &--gray {
+    background: $color-grege;
+    color: $color-gray-500;
+  }
+
+  &--white {
+    background: $color-white;
+    color: $color-dark;
+    box-shadow: $shadow-sm;
+  }
+}
+
+// ─────────────────────────────────────────
+// CARDS
+// ─────────────────────────────────────────
+
+.card {
+  @include card;
+
+  &--flat {
+    box-shadow: none;
+    border: 1px solid $color-gray-200;
+  }
+
+  &--large {
+    padding: $space-5;
+    border-radius: $radius-xl;
+  }
+}
+
+// ─────────────────────────────────────────
+// AVATARS
+// ─────────────────────────────────────────
+
+.avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: $radius-full;
+  @include flex-center;
+  font-weight: $font-bold;
+  font-size: $text-sm;
+  color: $color-white;
+  flex-shrink: 0;
+
+  &--sm {
+    width: 28px;
+    height: 28px;
+    font-size: $text-xs;
+  }
+
+  &--lg {
+    width: 48px;
+    height: 48px;
+    font-size: $text-md;
+  }
+
+  &--corail  { background: $color-corail; }
+  &--bleu    { background: $color-bleu; }
+  &--gray    { background: $color-gray-300; color: $color-gray-500; }
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: $radius-full;
+  }
+}
+
+// ─────────────────────────────────────────
+// DOTS DE PROGRESSION
+// ─────────────────────────────────────────
+
+.dots {
+  display: flex;
+  gap: $space-2;
+  align-items: center;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: $radius-full;
+  background: $color-gray-300;
+  transition: all $transition-base;
+
+  &--active {
+    width: 24px;
+    background: $color-bleu;
+  }
+}
+// Dot variante sombre
+.dot--gray {
+    background: rgba(255, 255, 255, 0.25);
+}
+
+// ─────────────────────────────────────────
+// CHAMPS DE FORMULAIRE
+// ─────────────────────────────────────────
+
+.field {
+  @include flex-col;
+  gap: $space-2;
+
+  &__label {
+    font-size: $text-sm;
+    font-weight: $font-semibold;
+    color: $color-dark;
+  }
+
+  &__input {
+    width: 100%;
+    background: $color-white;
+    border: 1.5px solid $color-gray-200;
+    border-radius: $radius-md;
+    padding: $space-3 $space-4;
+    font-size: $text-base;
+    color: $color-dark;
+    transition: border-color $transition-fast;
+
+    &::placeholder { color: $color-gray-400; }
+    &:focus { border-color: $color-bleu; }
+
+    &--with-icon {
+      padding-left: $space-10;
+    }
+  }
+
+  &__textarea {
+    width: 100%;
+    background: $color-white;
+    border: 1.5px solid $color-gray-200;
+    border-radius: $radius-md;
+    padding: $space-3 $space-4;
+    font-size: $text-base;
+    color: $color-dark;
+    transition: border-color $transition-fast;
+    resize: none;
+    min-height: 100px;
+    line-height: 1.6;
+
+    &::placeholder { color: $color-gray-400; }
+    &:focus { border-color: $color-bleu; }
+  }
+
+  &__icon {
+    position: absolute;
+    left: $space-3;
+    top: 50%;
+    transform: translateY(-50%);
+    color: $color-gray-400;
+  }
+
+  &__wrap {
+    position: relative;
+  }
+
+  &__error {
+    font-size: $text-xs;
+    color: $color-danger;
+  }
+}
+
+// ─────────────────────────────────────────
+// FLOATING BADGE
+// ─────────────────────────────────────────
+
+.floating-badge {
+  position: absolute;
+  @include flex-center;
+  gap: $space-2;
+  background: $color-white;
+  border-radius: $radius-full;
+  padding: $space-2 $space-3;
+  box-shadow: $shadow-md;
+  font-size: $text-sm;
+
+  &__icon {
+    width: 28px;
+    height: 28px;
+    border-radius: $radius-full;
+    background: $color-peche;
+    @include flex-center;
+    flex-shrink: 0;
+  }
+
+  &__title {
+    font-weight: $font-semibold;
+    font-size: $text-sm;
+    color: $color-dark;
+  }
+
+  &__sub {
+    font-size: $text-xs;
+    color: $color-gray-400;
+  }
+}
+
+// ─────────────────────────────────────────
+// SECTION HEADER
+// ─────────────────────────────────────────
+
+.section-header {
+  @include flex-between;
+  margin-bottom: $space-3;
+
+  &__title {
+    font-size: $text-md;
+    font-weight: $font-bold;
+    color: $color-dark;
+    display: flex;
+    align-items: center;
+    gap: $space-2;
+  }
+
+  &__link {
+    font-size: $text-sm;
+    color: $color-bleu;
+    font-weight: $font-medium;
+    cursor: pointer;
+  }
+}
+
+// ─────────────────────────────────────────
+// LISTE ITEM
+// ─────────────────────────────────────────
+
+.list-item {
+  @include flex-between;
+  background: $color-white;
+  border-radius: $radius-md;
+  padding: $space-3 $space-4;
+  box-shadow: $shadow-sm;
+  gap: $space-3;
+
+  &__left {
+    display: flex;
+    align-items: center;
+    gap: $space-3;
+    flex: 1;
+    min-width: 0;
+  }
+
+  &__icon {
+    width: 36px;
+    height: 36px;
+    border-radius: $radius-md;
+    background: $color-peche;
+    @include flex-center;
+    flex-shrink: 0;
+    color: $color-corail;
+  }
+
+  &__title {
+    font-size: $text-sm;
+    font-weight: $font-semibold;
+    color: $color-dark;
+    @include text-ellipsis;
+  }
+
+  &__sub {
+    font-size: $text-xs;
+    color: $color-gray-400;
+  }
+
+  &__right {
+    flex-shrink: 0;
+    color: $color-gray-400;
+  }
+}
+
+// ─────────────────────────────────────────
+// NAVBAR BAS DE PAGE
+// ─────────────────────────────────────────
+
+.navbar {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 430px;
+  height: $navbar-height;
+  background: $color-white;
+  border-top: 1px solid $color-gray-200;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  z-index: 100;
+  padding-bottom: env(safe-area-inset-bottom);
+
+  &__item {
+    @include flex-col;
+    align-items: center;
+    gap: 4px;
+    flex: 1;
+    cursor: pointer;
+    color: $color-gray-400;
+    transition: color $transition-fast;
+    padding: $space-2 0;
+
+    &--active {
+      color: $color-bleu;
+    }
+
+    &--fab {
+      width: 48px;
+      height: 48px;
+      background: $color-dark;
+      border-radius: $radius-full;
+      @include flex-center;
+      color: $color-white;
+      margin-top: -$space-6;
+      box-shadow: $shadow-md;
+    }
+  }
+
+  &__label {
+    font-size: 10px;
+    font-weight: $font-medium;
+  }
+}
+
+// ─────────────────────────────────────────
+// PAGE WRAPPER
+// ─────────────────────────────────────────
+
+.page {
+  @include flex-col;
+  min-height: 100vh;
+  padding-bottom: $navbar-height + $space-4;
+  background: $app-bg;
+
+  &__header {
+    padding: $space-5 $space-5 $space-3;
+  }
+
+  &__body {
+    @include flex-col;
+    gap: $space-4;
+    padding: 0 $space-5;
+  }
+}
+
+// ─────────────────────────────────────────
+// TOPBAR
+// ─────────────────────────────────────────
+
+.topbar {
+  @include flex-between;
+  padding: $space-4 $space-5;
+  background: $color-white;
+  height: $topbar-height;
+
+  &__title {
+    font-size: $text-md;
+    font-weight: $font-bold;
+    color: $color-dark;
+  }
+
+  &__logo {
+    height: 28px;
+    width: auto;
+  }
+
+  &__actions {
+    display: flex;
+    gap: $space-3;
+    align-items: center;
+    color: $color-gray-500;
+  }
+}

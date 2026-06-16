@@ -1,0 +1,159 @@
+@import '../../styles/variables';
+@import '../../styles/mixins';
+
+.profile {
+  @include flex-col;
+  min-height: 100vh;
+  background: $app-bg;
+  padding-bottom: $navbar-height + $space-4;
+
+  &__body {
+    @include flex-col;
+    gap: $space-5;
+    padding: $space-5;
+  }
+
+  // ─── CARTE UTILISATEUR ─────────────────
+  &__card {
+    background: $color-white;
+    border-radius: $radius-xl;
+    padding: $space-5;
+    display: flex;
+    align-items: center;
+    gap: $space-4;
+    box-shadow: $shadow-card;
+  }
+
+  &__avatar {
+    width: 56px;
+    height: 56px;
+    border-radius: $radius-full;
+    background: $color-bleu;
+    @include flex-center;
+    flex-shrink: 0;
+
+    span {
+      color: $color-white;
+      font-size: $text-md;
+      font-weight: $font-bold;
+      font-family: $font-primary;
+    }
+  }
+
+  &__user-info {
+    @include flex-col;
+    gap: 2px;
+    min-width: 0;
+  }
+
+  &__name {
+    font-size: $text-md;
+    font-weight: $font-bold;
+    color: $color-dark;
+  }
+
+  &__email {
+    font-size: $text-sm;
+    color: $color-gray-400;
+    @include text-ellipsis;
+  }
+
+  // ─── SECTIONS ──────────────────────────
+  &__section {
+    @include flex-col;
+    gap: $space-3;
+  }
+
+  &__section-title {
+    font-size: $text-xs;
+    font-weight: $font-bold;
+    color: $color-gray-400;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding-left: $space-1;
+  }
+
+  // ─── MENU ──────────────────────────────
+  &__menu {
+    background: $color-white;
+    border-radius: $radius-xl;
+    box-shadow: $shadow-card;
+    overflow: hidden;
+  }
+
+  &__menu-item {
+    display: flex;
+    align-items: center;
+    gap: $space-3;
+    padding: $space-4;
+    border-bottom: 1px solid $color-gray-100;
+
+    &:last-child {
+      border-bottom: none;
+    }
+
+    &--btn {
+      width: 100%;
+      background: none;
+      border: none;
+      cursor: pointer;
+      text-align: left;
+      transition: background $transition-fast;
+
+      &:active {
+        background: $color-gray-100;
+      }
+    }
+  }
+
+  &__menu-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: $radius-md;
+    background: $app-bg;
+    @include flex-center;
+    color: $color-bleu;
+    flex-shrink: 0;
+  }
+
+  &__menu-text {
+    flex: 1;
+    min-width: 0;
+  }
+
+  &__menu-label {
+    font-size: $text-sm;
+    font-weight: $font-semibold;
+    color: $color-dark;
+  }
+
+  &__menu-value {
+    font-size: $text-xs;
+    color: $color-gray-400;
+    margin-top: 2px;
+    @include text-ellipsis;
+  }
+
+  // ─── DÉCONNEXION ───────────────────────
+  &__logout {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: $space-2;
+    width: 100%;
+    padding: $space-4;
+    background: #FEE8E8;
+    color: $color-danger;
+    border: none;
+    border-radius: $radius-xl;
+    font-size: $text-base;
+    font-weight: $font-semibold;
+    font-family: $font-primary;
+    cursor: pointer;
+    transition: opacity $transition-fast;
+
+    &:active {
+      opacity: 0.8;
+    }
+  }
+}
